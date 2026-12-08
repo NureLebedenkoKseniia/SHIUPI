@@ -4,6 +4,8 @@ import itertools
 
 import pytest
 
+from tests.conftest import valid_body
+
 STATUSES = ["SUBMITTED", "INTERVIEW", "APPROVED", "ADOPTED", "REJECTED", "CANCELLED"]
 ALLOWED = {
     ("SUBMITTED", "INTERVIEW"), ("SUBMITTED", "REJECTED"), ("SUBMITTED", "CANCELLED"),
@@ -149,7 +151,6 @@ def test_applicant_cannot_cancel_approved_409(client, make_app):
 
 
 def test_resubmit_after_cancel(client):
-    from tests.conftest import valid_body
     first = client.post("/applications", json=valid_body()).json()
     assert client.post("/applications", json=valid_body()).status_code == 409
     set_status(client, first["id"], "CANCELLED")
@@ -177,13 +178,8 @@ def test_adopted_cascade_cat_unavailable_others_rejected(client, make_app):
     assert client.get(f"/applications/{c['id']}").json()["status"] == "SUBMITTED"
     assert client.get(f"/applications/{general['id']}").json()["status"] == "SUBMITTED"
     # нова заявка на прилаштованого кота неможлива
-    resp = client.post("/applications", json={**_body(), "cat_id": 1})
+    resp = client.post("/applications", json=valid_body(applicant_email="new@example.com", cat_id=1))
     assert resp.status_code == 409 and resp.json()["detail"]["code"] == "CAT_UNAVAILABLE"
-
-
-def _body():
-    from tests.conftest import valid_body
-    return valid_body(applicant_email="new@example.com")
 
 
 # AC-04-06

@@ -10,6 +10,7 @@ from app.schemas import ApplicationCreate
 
 ACTIVE = ("SUBMITTED", "INTERVIEW", "APPROVED")
 FINISHED = ("REJECTED", "ADOPTED", "CANCELLED")
+CONTACT_FIELDS = ("applicant_name", "applicant_phone", "applicant_email", "applicant_address")
 
 
 class DomainError(Exception):
@@ -165,10 +166,11 @@ def update_contacts(db: str, app_id: int, changes: dict) -> dict:
             raise Conflict(
                 "ACTIVE_APPLICATION_EXISTS", "Ця пошта вже використана в іншій активній заявці"
             )
-        columns = ", ".join(f"{name} = ?" for name in changed)  # імена лише з whitelist схеми
+        merged = {key: changed.get(key, row[key]) for key in CONTACT_FIELDS}
         conn.execute(
-            f"UPDATE applications SET {columns}, updated_at = ? WHERE id = ?",  # nosec B608
-            (*changed.values(), now(), app_id),
+            "UPDATE applications SET applicant_name = ?, applicant_phone = ?,"
+            " applicant_email = ?, applicant_address = ?, updated_at = ? WHERE id = ?",
+            (*(merged[key] for key in CONTACT_FIELDS), now(), app_id),
         )
         return to_dict(_load(conn, app_id))
 
