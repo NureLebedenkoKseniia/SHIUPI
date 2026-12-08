@@ -1,0 +1,8 @@
+E   AssertionError: assert {'id': 2, 'co...1112233', ...} == {'id': 2, 'co...1234567', ...}
+E     
+E     Omitting 17 identical items, use -vv to show
+E     Differing items:
+E     {'applicant_phone': '+380671112233'} != {'applicant_phone': '+380501234567'}
+E     {'updated_at': '2026-12-08T12:20:28.147Z'} != {'updated_at': '2026-12-08T12:20:28.137Z'}
+E     Use -v to get more diff
+1 failed in 0.17s

@@ -1,0 +1,46 @@
+diff --git a/app/services.py b/app/services.py
+index 39daa5c..be7a66c 100644
+--- a/app/services.py
++++ b/app/services.py
+@@ -10,6 +10,12 @@ from app.schemas import ApplicationCreate
+ 
+ ACTIVE = ("SUBMITTED", "INTERVIEW", "APPROVED")
+ FINISHED = ("REJECTED", "ADOPTED", "CANCELLED")
++SINGLE_FIELD_UPDATE = {
++    "applicant_name": "UPDATE applications SET applicant_name = ?, updated_at = ? WHERE id = ?",
++    "applicant_phone": "UPDATE applications SET applicant_phone = ?, updated_at = ? WHERE id = ?",
++    "applicant_email": "UPDATE applications SET applicant_email = ?, updated_at = ? WHERE id = ?",
++    "applicant_address": "UPDATE applications SET applicant_address = ?, updated_at = ? WHERE id = ?",
++}
+ CONTACT_FIELDS = ("applicant_name", "applicant_phone", "applicant_email", "applicant_address")
+ 
+ 
+@@ -160,18 +166,16 @@ def update_contacts(db: str, app_id: int, changes: dict) -> dict:
+             return to_dict(row)
+         if row["status"] not in ("SUBMITTED", "INTERVIEW"):
+             raise Conflict("CONTACTS_LOCKED", "Контакти можна змінювати лише у SUBMITTED/INTERVIEW")
+-        if "applicant_email" in changed and _active_email_taken(
+-            conn, changed["applicant_email"], exclude_id=app_id
+-        ):
+-            raise Conflict(
+-                "ACTIVE_APPLICATION_EXISTS", "Ця пошта вже використана в іншій активній заявці"
+-            )
+-        merged = {key: changed.get(key, row[key]) for key in CONTACT_FIELDS}
+-        conn.execute(
+-            "UPDATE applications SET applicant_name = ?, applicant_phone = ?,"
+-            " applicant_email = ?, applicant_address = ?, updated_at = ? WHERE id = ?",
+-            (*(merged[key] for key in CONTACT_FIELDS), now(), app_id),
+-        )
++        # M2: поля записуються по одному з проміжним COMMIT; перевірка пошти — під час запису.
++        for key in (k for k in CONTACT_FIELDS if k in changed):
++            value = changed[key]
++            if key == "applicant_email" and _active_email_taken(conn, value, exclude_id=app_id):
++                raise Conflict(
++                    "ACTIVE_APPLICATION_EXISTS", "Ця пошта вже використана в іншій активній заявці"
++                )
++            conn.execute(SINGLE_FIELD_UPDATE[key], (value, now(), app_id))
++            conn.execute("COMMIT")
++            conn.execute("BEGIN IMMEDIATE")
+         return to_dict(_load(conn, app_id))
+ 
+ 

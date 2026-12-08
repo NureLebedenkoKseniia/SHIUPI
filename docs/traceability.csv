@@ -38,4 +38,11 @@ R-06,FR-84 FR-91 RD-08,US-07,AC-07-05,services.add_comment,POST /applications/{i
 R-07,FR-117 FR-122,US-01,AC-01-07,database + create_app(db_path),GET /applications/{id},test_data_survives_app_restart,T16,A,tests/test_applications.py::test_data_survives_app_restart
 R-07,FR-119 FR-121,US-04,AC-04-02,services + database transaction,GET /applications/{id}/history,test_failed_operation_leaves_no_history_event,T09,C,tests/test_status.py::test_failed_operation_leaves_no_history_event
 R-08,FR-42 FR-81,US-08,(ЛР4),Recommender port,POST /applications/{id}/recommendation (ЛР4),test_recommendation_does_not_change_application (ЛР4),—,—,ЛР4
+R-04,FR-65 RD-11,US-05,AC-05-01,schemas.StatusChange,PATCH /applications/{id}/status,test_blank_reason_is_stored_as_null,T08,B,tests/test_lr3_gaps.py::test_blank_reason_is_stored_as_null
+R-03,FR-58 FR-116,US-03,AC-03-02,services.update_contacts,PATCH /applications/{id},test_contacts_locked_for_finished,T06,B,tests/test_lr3_gaps.py::test_contacts_locked_for_finished
+R-05,FR-72 FR-116,US-06,AC-06-02,services.take,POST /applications/{id}/take,test_take_finished_assigned_to_other_reports_already_assigned,T12,B,tests/test_lr3_gaps.py::test_take_finished_assigned_to_other_reports_already_assigned
+R-01,FR-45 NFR-10,US-01,AC-01-04,services.create_application,POST /applications,test_concurrent_create_same_email_one_active,T02,A,tests/test_lr3_gaps.py::test_concurrent_create_same_email_one_active
+R-04,FR-108 NFR-08,US-04,AC-04-05,services._adoption_cascade,PATCH /applications/{id}/status,test_adoption_cascade_failure_rolls_back_everything,T11,B,tests/test_lr3_gaps.py::test_adoption_cascade_failure_rolls_back_everything
+R-07,NFR-L03,US-02,AC-02-05,main.unexpected,GET /applications/{id},test_internal_error_has_no_traceback,T03,A,tests/test_lr3_gaps.py::test_internal_error_has_no_traceback
+R-06,NFR-L06,US-07,AC-07-01,services.add_comment,POST /applications/{id}/comments,test_apostrophe_in_address_and_comment_round_trip,T14,C,tests/test_lr3_gaps.py::test_apostrophe_in_address_and_comment_round_trip
 COVERAGE,"R-01..R-07 з історією, AC і майбутнім тестом: 7/7 = 100%",,,,,,,,

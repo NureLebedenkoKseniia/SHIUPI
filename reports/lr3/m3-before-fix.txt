@@ -1,0 +1,3 @@
+E   sqlite3.OperationalError: near "Brien": syntax error
+/tmp/run/M3-T1/app/services.py:102: sqlite3.OperationalError: near "Brien": syntax error
+1 failed in 0.16s

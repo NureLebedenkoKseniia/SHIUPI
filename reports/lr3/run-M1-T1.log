@@ -1,0 +1,48 @@
+F...........F..........                                                  [100%]
+=================================== FAILURES ===================================
+___________ test_transition_matrix_all_36_cells[REJECTED-SUBMITTED] ____________
+
+client = <starlette.testclient.TestClient object at 0x7ff50e55ab30>
+make_app = <function make_app.<locals>._make at 0x7ff50e5905e0>
+current = 'REJECTED', target = 'SUBMITTED'
+
+    @pytest.mark.parametrize("current,target", list(itertools.product(STATUSES, STATUSES)))
+    def test_transition_matrix_all_36_cells(client, make_app, current, target):
+        app = make_app(cat_id=1) if current == "ADOPTED" or target == "ADOPTED" else make_app()
+        bring_to(client, app["id"], current)
+        before = client.get(f"/applications/{app['id']}").json()
+        n_events = len(events(client, app["id"]))
+        resp = set_status(client, app["id"], target)
+        after = client.get(f"/applications/{app['id']}").json()
+        if current == target:
+            assert resp.status_code == 200
+            assert after == before
+            assert len(events(client, app["id"])) == n_events
+        elif (current, target) in ALLOWED:
+            assert resp.status_code == 200
+            assert after["status"] == target
+            assert len(events(client, app["id"])) == n_events + 1
+        else:
+>           assert resp.status_code == 409
+E           assert 200 == 409
+E            +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_status.py:74: AssertionError
+_________________ test_rejected_cannot_return_to_submitted_409 _________________
+
+client = <starlette.testclient.TestClient object at 0x7ff50d4efa10>
+make_app = <function make_app.<locals>._make at 0x7ff50d45bd80>
+
+    def test_rejected_cannot_return_to_submitted_409(client, make_app):
+        app = make_app()
+        set_status(client, app["id"], "REJECTED", reason="Не підходить")
+        resp = set_status(client, app["id"], "SUBMITTED")
+>       assert resp.status_code == 409
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_status.py:85: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_status.py::test_transition_matrix_all_36_cells[REJECTED-SUBMITTED]
+FAILED tests/test_status.py::test_rejected_cannot_return_to_submitted_409 - a...
+2 failed, 93 passed in 7.15s

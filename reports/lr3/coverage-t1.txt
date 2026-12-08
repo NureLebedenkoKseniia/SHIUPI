@@ -1,0 +1,16 @@
+........................................................................ [ 75%]
+.......................                                                  [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name              Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------
+app/__init__.py       0      0      0      0   100%
+app/database.py      39      0      0      0   100%
+app/main.py          58      0      0      0   100%
+app/schemas.py      109      0     26      0   100%
+app/services.py     165      1     46      1    99%   250
+-------------------------------------------------------------
+TOTAL               371      1     72      1    99%
+Coverage JSON written to file reports/lr3/coverage-t1.json
+95 passed in 9.84s

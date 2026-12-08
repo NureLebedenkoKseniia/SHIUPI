@@ -1,0 +1,26 @@
+=================================== FAILURES ===================================
+__________________ test_patch_email_taken_by_other_active_409 __________________
+
+client = <starlette.testclient.TestClient object at 0x7f55a37c3310>
+make_app = <function make_app.<locals>._make at 0x7f55a37be0c0>
+
+    def test_patch_email_taken_by_other_active_409(client, make_app):
+        first = make_app()
+        second = make_app()
+        body = {"applicant_phone": "+380671112233", "applicant_email": first["applicant_email"]}
+        resp = client.patch(f"/applications/{second['id']}", json=body)
+        assert resp.status_code == 409
+        assert resp.json()["detail"]["code"] == "ACTIVE_APPLICATION_EXISTS"
+>       assert get(client, second["id"]) == second
+E       AssertionError: assert {'id': 2, 'co...1112233', ...} == {'id': 2, 'co...1234567', ...}
+E         
+E         Omitting 17 identical items, use -vv to show
+E         Differing items:
+E         {'updated_at': '2026-12-08T12:19:59.004Z'} != {'updated_at': '2026-12-08T12:19:58.997Z'}
+E         {'applicant_phone': '+380671112233'} != {'applicant_phone': '+380501234567'}
+E         Use -v to get more diff
+
+tests/test_changes.py:62: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_changes.py::test_patch_email_taken_by_other_active_409 - As...
+1 failed, 94 passed in 6.99s

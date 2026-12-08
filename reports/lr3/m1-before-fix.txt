@@ -1,0 +1,4 @@
+    assert resp.status_code == 409
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+1 failed in 0.18s

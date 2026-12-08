@@ -1,0 +1,15 @@
+diff --git a/app/services.py b/app/services.py
+index 39daa5c..66cfece 100644
+--- a/app/services.py
++++ b/app/services.py
+@@ -104,9 +104,8 @@ def create_application(db: str, data: ApplicationCreate) -> dict:
+             " applicant_address, animal_care_experience, animal_care_experience_details,"
+             " has_other_pets, other_pets_details, applicant_comment, cat_id, status, priority,"
+             " created_at, updated_at)"
+-            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'SUBMITTED', 'NORMAL', ?, ?)",
++            f" VALUES ('{data.applicant_name}', ?, ?, ?, ?, ?, ?, ?, ?, ?, 'SUBMITTED', 'NORMAL', ?, ?)",
+             (
+-                data.applicant_name,
+                 data.applicant_phone,
+                 data.applicant_email,
+                 data.applicant_address,

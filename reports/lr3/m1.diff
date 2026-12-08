@@ -1,0 +1,12 @@
+diff --git a/app/services.py b/app/services.py
+index 39daa5c..2e669a0 100644
+--- a/app/services.py
++++ b/app/services.py
+@@ -142,6 +142,7 @@ ALLOWED = {
+     ("INTERVIEW", "CANCELLED"),
+     ("APPROVED", "ADOPTED"),
+     ("APPROVED", "REJECTED"),
++    ("REJECTED", "SUBMITTED"),  # M1: помилкове повторне відкриття відхиленої заявки
+ }
+ 
+ 
