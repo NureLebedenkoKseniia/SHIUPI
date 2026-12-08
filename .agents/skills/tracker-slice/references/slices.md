@@ -12,15 +12,17 @@
 ## B. Зміни й стани
 - Код (app/): schemas.py, services.py, main.py
 - Тести (tests/): test_status.py, test_changes.py
-- Читати: docs/requirements.md §4 (матриця, права, каскад, завершені), §5 (PATCH), §6.2;
-  docs/api-contract.md §2.7–2.10
+- Читати: docs/requirements.md §3.3 (історія), §4 (матриця, права, каскад, завершені),
+  §5 (PATCH), §6.2; docs/api-contract.md §2.7–2.10, §2.13
+- Маршрут GET /applications/{id}/history належить цьому зрізу: події пишуть операції B,
+  і критерії AC-04-01, AC-06-01, AC-06-04 без нього не перевірити (зміна v1).
 - Критерії: US-03, US-04, US-05, US-06
 - Сценарії: T06, T07, T08, T09, T10, T11, T12, T13
 
-## C. Коментарі та історія
+## C. Коментарі
 - Код (app/): schemas.py, services.py, main.py
 - Тести (tests/): test_comments.py
-- Читати: docs/requirements.md §3.2, §3.3, §4.4; docs/api-contract.md §2.11–2.13
+- Читати: docs/requirements.md §3.2, §4.4; docs/api-contract.md §2.11–2.12
 - Критерії: US-07 (AC-07-01…AC-07-05)
 - Сценарії: T14, T15
 
