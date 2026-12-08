@@ -279,3 +279,33 @@ def get_history(db: str, app_id: int) -> list[dict]:
             (app_id,),
         )
         return [dict(r) for r in rows]
+
+
+# --- Зріз C: коментарі -----------------------------------------------------------
+
+
+def add_comment(db: str, app_id: int, author_id: int, text: str) -> dict:
+    with database.transaction(db) as conn:
+        row = _load(conn, app_id)
+        if row["assigned_volunteer_id"] != author_id:
+            raise Forbidden(
+                "ACTOR_NOT_ALLOWED", "Коментар може додати лише призначений волонтер"
+            )
+        cur = conn.execute(
+            "INSERT INTO application_comments (application_id, author_id, text, created_at)"
+            " VALUES (?, ?, ?, ?)",
+            (app_id, author_id, text, now()),
+        )
+        comment = conn.execute(
+            "SELECT * FROM application_comments WHERE id = ?", (cur.lastrowid,)
+        ).fetchone()
+        return dict(comment)
+
+
+def list_comments(db: str, app_id: int) -> list[dict]:
+    with database.reader(db) as conn:
+        _load(conn, app_id)
+        rows = conn.execute(
+            "SELECT * FROM application_comments WHERE application_id = ? ORDER BY id", (app_id,)
+        )
+        return [dict(r) for r in rows]

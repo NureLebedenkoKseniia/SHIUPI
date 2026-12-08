@@ -12,6 +12,7 @@ from app import services
 from app.database import init_db
 from app.schemas import (
     ApplicationCreate,
+    CommentCreate,
     ContactsPatch,
     PriorityChange,
     StatusChange,
@@ -78,5 +79,13 @@ def create_app(db_path: str = DEFAULT_DB) -> FastAPI:
     @app.get("/applications/{app_id}/history")
     def history(app_id: int) -> list[dict]:
         return services.get_history(db, app_id)
+
+    @app.post("/applications/{app_id}/comments", status_code=201)
+    def add_comment(app_id: int, body: CommentCreate) -> dict:
+        return services.add_comment(db, app_id, body.author_id, body.text)
+
+    @app.get("/applications/{app_id}/comments")
+    def comments(app_id: int) -> list[dict]:
+        return services.list_comments(db, app_id)
 
     return app
