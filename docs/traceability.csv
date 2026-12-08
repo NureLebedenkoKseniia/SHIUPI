@@ -1,41 +1,41 @@
-requirement,srs_source,user_story,acceptance_criterion,component,api,future_test,scenario,slice
-R-01,FR-35 FR-48 FR-122,US-01,AC-01-01,services.create_application,POST /applications,test_create_for_available_cat_defaults_and_history,T01,A
-R-01,FR-36 FR-92,US-01,AC-01-02,services.create_application,POST /applications,test_create_general_application_cat_null,T01,A
-R-01,FR-50 FR-51 BR-06,US-01,AC-01-03,services.create_application,POST /applications,test_create_unavailable_cat_409_nothing_created,T02,A
-R-01,FR-43 FR-44 BR-01,US-01,AC-01-04,services.create_application,POST /applications,test_second_active_application_same_email_409,T02,A
-R-01,FR-38,US-01,AC-01-05,schemas.ApplicationCreate,POST /applications,test_applicant_name_boundaries_1_2_100_101,T03,A
-R-01,FR-49,US-01,AC-01-06,schemas.ApplicationCreate,POST /applications,test_create_rejects_priority_and_status_fields,T03,A
-R-02,FR-52 FR-53,US-02,AC-02-01,services.list_applications,GET /applications,test_list_returns_all_in_creation_order,T04,D
-R-02,FR-112,US-02,AC-02-02,services.list_applications,GET /applications?status&priority,test_filters_status_and_priority_are_and,T05,D
-R-02,FR-109 FR-110 FR-111 FR-115,US-02,AC-02-03,services.list_applications,GET /applications?group,test_filter_without_matches_returns_empty_list,T05,D
-R-02,FR-112,US-02,AC-02-04,schemas.ListQuery,GET /applications,test_filter_invalid_value_case_sensitive_422,T05,D
-R-02,FR-53,US-02,AC-02-05,services.get_application,GET /applications/{id},test_get_unknown_application_404,T04,D
-R-03,FR-55 FR-56,US-03,AC-03-01,services.update_contacts,PATCH /applications/{id},test_patch_phone_only_keeps_other_fields,T06,B
-R-03,FR-58,US-03,AC-03-02,services.update_contacts,PATCH /applications/{id},test_patch_contacts_in_approved_409_unchanged,T06,B
-R-03,FR-55,US-03,AC-03-03,schemas.ContactsPatch,PATCH /applications/{id},test_patch_valid_and_null_is_atomic_422,T07,B
-R-03,FR-57,US-03,AC-03-04,schemas.ContactsPatch,PATCH /applications/{id},test_patch_empty_or_forbidden_field_422,T07,B
-R-04,FR-63 FR-67,US-04,AC-04-01,services.change_status,PATCH /applications/{id}/status,test_allowed_transition_writes_history,T08,B
-R-04,FR-63 FR-64,US-04,AC-04-02,services.change_status,PATCH /applications/{id}/status,test_rejected_cannot_return_to_submitted_409,T09,B
-R-04,FR-63,US-04,AC-04-02,services.change_status,PATCH /applications/{id}/status,test_transition_matrix_all_36_cells,T09,B
-R-04,FR-67 FR-68,US-04,AC-04-03,services.change_status,PATCH /applications/{id}/status,test_other_volunteer_cannot_change_status_403,T10,B
-R-04,FR-63 RD-05,US-04,AC-04-04,services.change_status,PATCH /applications/{id}/status,test_same_status_is_noop_without_history,T08,B
-R-04,FR-104 FR-105 FR-107 FR-108,US-04,AC-04-05,services.change_status,PATCH /applications/{id}/status,test_adopted_cascade_cat_unavailable_others_rejected,T11,B
-R-04,RD-06 (Q-01),US-04,AC-04-06,services.change_status,PATCH /applications/{id}/status,test_adopted_without_cat_409,T11,B
-R-04,FR-59 DEF-05,US-04,AC-04-07,services.change_status,PATCH /applications/{id}/status,test_volunteer_cannot_cancel_403,T10,B
-R-04,FR-59 FR-61 BR-04,US-05,AC-05-01,services.change_status,PATCH /applications/{id}/status,test_applicant_cancels_with_reason,T08,B
-R-04,FR-60 BR-05,US-05,AC-05-02,services.change_status,PATCH /applications/{id}/status,test_applicant_cannot_cancel_approved_409,T09,B
-R-05,FR-70,US-06,AC-06-01,services.take_application,POST /applications/{id}/take,test_take_unassigned_sets_volunteer_and_history,T12,B
-R-05,FR-72 FR-75,US-06,AC-06-02,services.take_application,POST /applications/{id}/take,test_take_assigned_to_other_409,T12,B
-R-05,FR-74 NFR-09,US-06,AC-06-03,database (conditional UPDATE),POST /applications/{id}/take,test_concurrent_take_exactly_one_wins,T12,B
-R-05,FR-79,US-06,AC-06-04,services.change_priority,PATCH /applications/{id}/priority,test_assigned_volunteer_sets_high_priority,T13,B
-R-05,FR-82 BR-11,US-06,AC-06-05,services.change_priority,PATCH /applications/{id}/priority,test_priority_of_finished_application_409,T13,B
-R-05,FR-77 FR-80,US-06,AC-06-06,schemas.PriorityChange,PATCH /applications/{id}/priority,test_priority_lowercase_or_unknown_actor_422,T13,B
-R-06,FR-83 FR-84,US-07,AC-07-01,services.add_comment,POST+GET /applications/{id}/comments,test_assigned_volunteer_adds_comment_listed_in_order,T14,C
-R-06,FR-87 FR-88,US-07,AC-07-02,schemas.CommentCreate,POST /applications/{id}/comments,test_comment_blank_2000_2001_boundaries,T14,C
-R-06,FR-85,US-07,AC-07-03,services.add_comment,POST /applications/{id}/comments,test_unassigned_or_other_volunteer_comment_403,T15,C
-R-06,FR-84,US-07,AC-07-04,services.add_comment,POST /applications/{id}/comments,test_comment_unknown_application_404,T15,C
-R-06,FR-84 FR-91 RD-08,US-07,AC-07-05,services.add_comment,POST /applications/{id}/comments,test_comment_on_finished_allowed_no_state_change,T15,C
-R-07,FR-117 FR-122,US-01,AC-01-07,database + create_app(db_path),GET /applications/{id},test_data_survives_app_restart,T16,A
-R-07,FR-119 FR-121,US-04,AC-04-02,services + database transaction,GET /applications/{id}/history,test_failed_operation_leaves_no_history_event,T09,C
-R-08,FR-42 FR-81,US-08,(ЛР4),Recommender port,POST /applications/{id}/recommendation (ЛР4),test_recommendation_does_not_change_application (ЛР4),—,—
-COVERAGE,"R-01..R-07 з історією, AC і майбутнім тестом: 7/7 = 100%",,,,,,,
+requirement,srs_source,user_story,acceptance_criterion,component,api,future_test,scenario,slice,real_test
+R-01,FR-35 FR-48 FR-122,US-01,AC-01-01,services.create_application,POST /applications,test_create_for_available_cat_defaults_and_history,T01,A,tests/test_applications.py::test_create_for_available_cat_defaults_and_history
+R-01,FR-36 FR-92,US-01,AC-01-02,services.create_application,POST /applications,test_create_general_application_cat_null,T01,A,tests/test_applications.py::test_create_general_application_cat_null
+R-01,FR-50 FR-51 BR-06,US-01,AC-01-03,services.create_application,POST /applications,test_create_unavailable_cat_409_nothing_created,T02,A,tests/test_applications.py::test_create_unavailable_cat_409_nothing_created
+R-01,FR-43 FR-44 BR-01,US-01,AC-01-04,services.create_application,POST /applications,test_second_active_application_same_email_409,T02,A,tests/test_applications.py::test_second_active_application_same_email_409
+R-01,FR-38,US-01,AC-01-05,schemas.ApplicationCreate,POST /applications,test_applicant_name_boundaries_1_2_100_101,T03,A,tests/test_applications.py::test_applicant_name_boundaries_1_2_100_101
+R-01,FR-49,US-01,AC-01-06,schemas.ApplicationCreate,POST /applications,test_create_rejects_priority_and_status_fields,T03,A,tests/test_applications.py::test_create_rejects_priority_and_status_fields
+R-02,FR-52 FR-53,US-02,AC-02-01,services.list_applications,GET /applications,test_list_returns_all_in_creation_order,T04,D,tests/test_filters.py::test_list_returns_all_in_creation_order
+R-02,FR-112,US-02,AC-02-02,services.list_applications,GET /applications?status&priority,test_filters_status_and_priority_are_and,T05,D,tests/test_filters.py::test_filters_status_and_priority_are_and
+R-02,FR-109 FR-110 FR-111 FR-115,US-02,AC-02-03,services.list_applications,GET /applications?group,test_filter_without_matches_returns_empty_list,T05,D,tests/test_filters.py::test_filter_without_matches_returns_empty_list
+R-02,FR-112,US-02,AC-02-04,schemas.ListQuery,GET /applications,test_filter_invalid_value_case_sensitive_422,T05,D,tests/test_filters.py::test_filter_invalid_value_case_sensitive_422
+R-02,FR-53,US-02,AC-02-05,services.get_application,GET /applications/{id},test_get_unknown_application_404,T04,D,tests/test_applications.py::test_get_unknown_application_404
+R-03,FR-55 FR-56,US-03,AC-03-01,services.update_contacts,PATCH /applications/{id},test_patch_phone_only_keeps_other_fields,T06,B,tests/test_changes.py::test_patch_phone_only_keeps_other_fields
+R-03,FR-58,US-03,AC-03-02,services.update_contacts,PATCH /applications/{id},test_patch_contacts_in_approved_409_unchanged,T06,B,tests/test_changes.py::test_patch_contacts_in_approved_409_unchanged
+R-03,FR-55,US-03,AC-03-03,schemas.ContactsPatch,PATCH /applications/{id},test_patch_valid_and_null_is_atomic_422,T07,B,tests/test_changes.py::test_patch_valid_and_null_is_atomic_422
+R-03,FR-57,US-03,AC-03-04,schemas.ContactsPatch,PATCH /applications/{id},test_patch_empty_or_forbidden_field_422,T07,B,tests/test_changes.py::test_patch_empty_or_forbidden_field_422
+R-04,FR-63 FR-67,US-04,AC-04-01,services.change_status,PATCH /applications/{id}/status,test_allowed_transition_writes_history,T08,B,tests/test_status.py::test_allowed_transition_writes_history
+R-04,FR-63 FR-64,US-04,AC-04-02,services.change_status,PATCH /applications/{id}/status,test_rejected_cannot_return_to_submitted_409,T09,B,tests/test_status.py::test_rejected_cannot_return_to_submitted_409
+R-04,FR-63,US-04,AC-04-02,services.change_status,PATCH /applications/{id}/status,test_transition_matrix_all_36_cells,T09,B,tests/test_status.py::test_transition_matrix_all_36_cells
+R-04,FR-67 FR-68,US-04,AC-04-03,services.change_status,PATCH /applications/{id}/status,test_other_volunteer_cannot_change_status_403,T10,B,tests/test_status.py::test_other_volunteer_cannot_change_status_403
+R-04,FR-63 RD-05,US-04,AC-04-04,services.change_status,PATCH /applications/{id}/status,test_same_status_is_noop_without_history,T08,B,tests/test_status.py::test_same_status_is_noop_without_history
+R-04,FR-104 FR-105 FR-107 FR-108,US-04,AC-04-05,services.change_status,PATCH /applications/{id}/status,test_adopted_cascade_cat_unavailable_others_rejected,T11,B,tests/test_status.py::test_adopted_cascade_cat_unavailable_others_rejected
+R-04,RD-06 (Q-01),US-04,AC-04-06,services.change_status,PATCH /applications/{id}/status,test_adopted_without_cat_409,T11,B,tests/test_status.py::test_adopted_without_cat_409
+R-04,FR-59 DEF-05,US-04,AC-04-07,services.change_status,PATCH /applications/{id}/status,test_volunteer_cannot_cancel_403,T10,B,tests/test_status.py::test_volunteer_cannot_cancel_403
+R-04,FR-59 FR-61 BR-04,US-05,AC-05-01,services.change_status,PATCH /applications/{id}/status,test_applicant_cancels_with_reason,T08,B,tests/test_status.py::test_applicant_cancels_with_reason
+R-04,FR-60 BR-05,US-05,AC-05-02,services.change_status,PATCH /applications/{id}/status,test_applicant_cannot_cancel_approved_409,T09,B,tests/test_status.py::test_applicant_cannot_cancel_approved_409
+R-05,FR-70,US-06,AC-06-01,services.take_application,POST /applications/{id}/take,test_take_unassigned_sets_volunteer_and_history,T12,B,tests/test_changes.py::test_take_unassigned_sets_volunteer_and_history
+R-05,FR-72 FR-75,US-06,AC-06-02,services.take_application,POST /applications/{id}/take,test_take_assigned_to_other_409,T12,B,tests/test_changes.py::test_take_assigned_to_other_409
+R-05,FR-74 NFR-09,US-06,AC-06-03,database (conditional UPDATE),POST /applications/{id}/take,test_concurrent_take_exactly_one_wins,T12,B,tests/test_changes.py::test_concurrent_take_exactly_one_wins
+R-05,FR-79,US-06,AC-06-04,services.change_priority,PATCH /applications/{id}/priority,test_assigned_volunteer_sets_high_priority,T13,B,tests/test_changes.py::test_assigned_volunteer_sets_high_priority
+R-05,FR-82 BR-11,US-06,AC-06-05,services.change_priority,PATCH /applications/{id}/priority,test_priority_of_finished_application_409,T13,B,tests/test_changes.py::test_priority_of_finished_application_409
+R-05,FR-77 FR-80,US-06,AC-06-06,schemas.PriorityChange,PATCH /applications/{id}/priority,test_priority_lowercase_or_unknown_actor_422,T13,B,tests/test_changes.py::test_priority_lowercase_or_unknown_actor_422
+R-06,FR-83 FR-84,US-07,AC-07-01,services.add_comment,POST+GET /applications/{id}/comments,test_assigned_volunteer_adds_comment_listed_in_order,T14,C,tests/test_comments.py::test_assigned_volunteer_adds_comment_listed_in_order
+R-06,FR-87 FR-88,US-07,AC-07-02,schemas.CommentCreate,POST /applications/{id}/comments,test_comment_blank_2000_2001_boundaries,T14,C,tests/test_comments.py::test_comment_blank_2000_2001_boundaries
+R-06,FR-85,US-07,AC-07-03,services.add_comment,POST /applications/{id}/comments,test_unassigned_or_other_volunteer_comment_403,T15,C,tests/test_comments.py::test_unassigned_or_other_volunteer_comment_403
+R-06,FR-84,US-07,AC-07-04,services.add_comment,POST /applications/{id}/comments,test_comment_unknown_application_404,T15,C,tests/test_comments.py::test_comment_unknown_application_404
+R-06,FR-84 FR-91 RD-08,US-07,AC-07-05,services.add_comment,POST /applications/{id}/comments,test_comment_on_finished_allowed_no_state_change,T15,C,tests/test_comments.py::test_comment_on_finished_allowed_no_state_change
+R-07,FR-117 FR-122,US-01,AC-01-07,database + create_app(db_path),GET /applications/{id},test_data_survives_app_restart,T16,A,tests/test_applications.py::test_data_survives_app_restart
+R-07,FR-119 FR-121,US-04,AC-04-02,services + database transaction,GET /applications/{id}/history,test_failed_operation_leaves_no_history_event,T09,C,tests/test_status.py::test_failed_operation_leaves_no_history_event
+R-08,FR-42 FR-81,US-08,(ЛР4),Recommender port,POST /applications/{id}/recommendation (ЛР4),test_recommendation_does_not_change_application (ЛР4),—,—,ЛР4
+COVERAGE,"R-01..R-07 з історією, AC і майбутнім тестом: 7/7 = 100%",,,,,,,,

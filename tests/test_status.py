@@ -190,3 +190,15 @@ def test_adopted_without_cat_409(client, make_app):
     assert resp.status_code == 409
     assert resp.json()["detail"]["code"] == "CAT_REQUIRED"
     assert client.get(f"/applications/{app['id']}").json()["status"] == "APPROVED"
+
+
+# R-07 / FR-121: невдала операція не залишає події в історії
+def test_failed_operation_leaves_no_history_event(client, make_app):
+    app = make_app()
+    client.post(f"/applications/{app['id']}/take", json={"actor_id": 2})
+    n = len(events(client, app["id"]))
+    assert set_status(client, app["id"], "APPROVED", actor_id=2).status_code == 409
+    assert set_status(client, app["id"], "INTERVIEW", actor_id=1).status_code == 403
+    assert client.patch(f"/applications/{app['id']}/priority",
+                        json={"priority": "HIGH", "actor_id": 1}).status_code == 403
+    assert len(events(client, app["id"])) == n

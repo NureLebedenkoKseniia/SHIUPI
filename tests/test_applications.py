@@ -136,3 +136,15 @@ def test_apostrophe_name_round_trip(client):
     resp = client.post("/applications", json=valid_body(applicant_name="O'Brien"))
     assert resp.status_code == 201
     assert client.get(f"/applications/{resp.json()['id']}").json()["applicant_name"] == "O'Brien"
+
+
+# NFR-L02: тести не створюють і не змінюють робочу базу
+def test_tests_do_not_touch_working_db(client):
+    import os
+
+    from app.main import DEFAULT_DB
+
+    before = os.path.getmtime(DEFAULT_DB) if os.path.exists(DEFAULT_DB) else None
+    client.post("/applications", json=valid_body())
+    after = os.path.getmtime(DEFAULT_DB) if os.path.exists(DEFAULT_DB) else None
+    assert before == after
