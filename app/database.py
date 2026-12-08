@@ -63,6 +63,8 @@ CATS = [
     (3, "CAT-003", "Сірко", "UNAVAILABLE"),
     (4, "CAT-004", "Плюша", "UNAVAILABLE"),
 ]
+VOLUNTEER_IDS = frozenset(v[0] for v in VOLUNTEERS)
+CAT_IDS = frozenset(c[0] for c in CATS)
 
 
 def connect(db_path: str) -> sqlite3.Connection:
