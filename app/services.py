@@ -309,3 +309,34 @@ def list_comments(db: str, app_id: int) -> list[dict]:
             "SELECT * FROM application_comments WHERE application_id = ? ORDER BY id", (app_id,)
         )
         return [dict(r) for r in rows]
+
+
+# --- Зріз D: фільтри --------------------------------------------------------------
+# Чисті предикати: value=None означає «не фільтрувати», інакше — точне порівняння.
+# Не змінюють вхід і не звертаються до БД.
+
+
+def matches_status(application: dict, value: str | None) -> bool:
+    return value is None or application["status"] == value
+
+
+def matches_priority(application: dict, value: str | None) -> bool:
+    return value is None or application["priority"] == value
+
+
+def matches_group(application: dict, value: str | None) -> bool:
+    if value is None:
+        return True
+    return application["status"] in (ACTIVE if value == "active" else FINISHED)
+
+
+def list_applications(
+    db: str, status: str | None = None, priority: str | None = None, group: str | None = None
+) -> list[dict]:
+    with database.reader(db) as conn:
+        rows = [to_dict(r) for r in conn.execute("SELECT * FROM applications ORDER BY id")]
+    return [
+        a
+        for a in rows
+        if matches_status(a, status) and matches_priority(a, priority) and matches_group(a, group)
+    ]

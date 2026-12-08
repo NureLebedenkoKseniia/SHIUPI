@@ -14,7 +14,10 @@ from app.schemas import (
     ApplicationCreate,
     CommentCreate,
     ContactsPatch,
+    Group,
+    Priority,
     PriorityChange,
+    Status,
     StatusChange,
     Take,
 )
@@ -55,6 +58,12 @@ def create_app(db_path: str = DEFAULT_DB) -> FastAPI:
     @app.post("/applications", status_code=201)
     def create_application(body: ApplicationCreate) -> dict:
         return services.create_application(db, body)
+
+    @app.get("/applications")
+    def list_applications(
+        status: Status | None = None, priority: Priority | None = None, group: Group | None = None
+    ) -> list[dict]:
+        return services.list_applications(db, status, priority, group)
 
     @app.get("/applications/{app_id}")
     def get_application(app_id: int) -> dict:
