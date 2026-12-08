@@ -1,0 +1,9 @@
+R0 = lab02-implemented = efc25d52eadc4ef30876271b95a8975c8b9f6458
+Python 3.13.18
+pytest 9.2.0
+ruff 0.17.6
+__main__.py 1.9.4
+Name: pytest-cov
+Version: 7.1.0
+Name: coverage
+Version: 7.18.0
