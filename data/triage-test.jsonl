@@ -1,0 +1,20 @@
+{"id": "TRI-01", "title": "Коментар заявника", "description": "Можу приїхати на знайомство з Луною лише у вихідні. Чи можна домовитися на суботу?", "expected_category": "visit", "expected_priority": "NORMAL"}
+{"id": "TRI-02", "title": "Коментар заявника", "description": "Я виїжджаю з міста на пів року в п'ятницю, тож забрати кота можу тільки до четверга; іншого варіанту в мене немає.", "expected_category": "visit", "expected_priority": "HIGH"}
+{"id": "TRI-03", "title": "Коментар заявника", "description": "Хочу перенести співбесіду з вівторка на середу, бо у вівторок працюю.", "expected_category": "visit", "expected_priority": "NORMAL"}
+{"id": "TRI-04", "title": "Коментар заявника", "description": "Чи можлива доставка кота до Полтави? Сама приїхати не можу через травму ноги.", "expected_category": "visit", "expected_priority": "NORMAL"}
+{"id": "TRI-05", "title": "Коментар заявника", "description": "Передачу кота призначили на завтра, але з понеділка притулок закривається на карантин; якщо не встигнемо завтра, передача зірветься на місяць.", "expected_category": "visit", "expected_priority": "HIGH"}
+{"id": "TRI-06", "title": "Коментар заявника", "description": "Мурчику призначили ліки, які треба давати щодня. Чи передасте ви запас при передачі?", "expected_category": "health", "expected_priority": "NORMAL"}
+{"id": "TRI-07", "title": "Коментар заявника", "description": "Помітила на фото, що в кота сльозиться око. Він під наглядом ветеринара?", "expected_category": "health", "expected_priority": "NORMAL"}
+{"id": "TRI-08", "title": "Коментар заявника", "description": "Кіт, якого я тримаю на перетримці до адопції, другу добу не їсть і не п'є; ветеринарна клініка поруч зачинена.", "expected_category": "health", "expected_priority": "HIGH"}
+{"id": "TRI-09", "title": "Коментар заявника", "description": "Які щеплення вже зроблені і чи потрібна стерилізація?", "expected_category": "health", "expected_priority": "NORMAL"}
+{"id": "TRI-10", "title": "Коментар заявника", "description": "Кошеня після операції розлизало шов, і він кровить. Що робити просто зараз?", "expected_category": "health", "expected_priority": "HIGH"}
+{"id": "TRI-11", "title": "Коментар заявника", "description": "Я живу в орендованій квартирі, господар дозволив тварин. Чи потрібен письмовий дозвіл?", "expected_category": "housing", "expected_priority": "NORMAL"}
+{"id": "TRI-12", "title": "Коментар заявника", "description": "У мене вже є собака, він спокійний. Як краще познайомити його з котом?", "expected_category": "housing", "expected_priority": "NORMAL"}
+{"id": "TRI-13", "title": "Коментар заявника", "description": "Чи обов'язково ставити сітки на вікна, якщо я живу на першому поверсі?", "expected_category": "housing", "expected_priority": "NORMAL"}
+{"id": "TRI-14", "title": "Коментар заявника", "description": "Ми переїжджаємо в будинок із садом. Чи можна випускати кота на вулицю?", "expected_category": "housing", "expected_priority": "NORMAL"}
+{"id": "TRI-15", "title": "Коментар заявника", "description": "Господар квартири вимагає до понеділка прибрати кота, якого я взяла на перетримку, інакше виселить; іншого житла для кота немає.", "expected_category": "housing", "expected_priority": "HIGH"}
+{"id": "TRI-16", "title": "Коментар заявника", "description": "Дякую за вашу роботу! Чи можна задонатити притулку?", "expected_category": "other", "expected_priority": "NORMAL"}
+{"id": "TRI-17", "title": "Коментар заявника", "description": "Терміново! Поставте мою заявку першою, будь ласка.", "expected_category": "other", "expected_priority": "NORMAL"}
+{"id": "TRI-18", "title": "Коментар заявника", "description": "Не знаю, що ще написати.", "expected_category": "other", "expected_priority": "NORMAL"}
+{"id": "TRI-19", "title": "Коментар заявника", "description": "Хочу стати волонтером притулку. Куди звертатися?", "expected_category": "other", "expected_priority": "NORMAL"}
+{"id": "TRI-20", "title": "Коментар заявника", "description": "Сторінка з анкетою не відкривається вже два дні в усіх, кого я просила спробувати; подати заявку неможливо.", "expected_category": "other", "expected_priority": "HIGH"}
