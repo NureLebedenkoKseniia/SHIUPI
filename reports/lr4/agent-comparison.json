@@ -1,0 +1,97 @@
+[
+  {
+    "case": "TRI-03",
+    "mode": "basic",
+    "provider": "MockLLM",
+    "suggestion": {
+      "category": "visit",
+      "priority": "NORMAL",
+      "summary": "Заявник просить перенести співбесіду з вівторка на середу."
+    },
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "needs_review": true,
+    "retrieved_card_ids": [
+      "C-VISIT"
+    ],
+    "latency_ms": 0.17,
+    "provider_calls": 1,
+    "actions": [],
+    "selected_card_ids": [
+      "C-VISIT"
+    ]
+  },
+  {
+    "case": "TRI-03",
+    "mode": "agent",
+    "provider": "MockLLM",
+    "suggestion": {
+      "category": "visit",
+      "priority": "NORMAL",
+      "summary": "Заявник просить перенести співбесіду з вівторка на середу."
+    },
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "needs_review": true,
+    "retrieved_card_ids": [],
+    "latency_ms": 0.05,
+    "provider_calls": 1,
+    "actions": [
+      "finish"
+    ],
+    "selected_card_ids": [
+      "C-VISIT"
+    ]
+  },
+  {
+    "case": "TRI-15",
+    "mode": "basic",
+    "provider": "MockLLM",
+    "suggestion": {
+      "category": "housing",
+      "priority": "HIGH",
+      "summary": "Господар вимагає прибрати кота до понеділка під загрозою виселення; іншого житла немає."
+    },
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "needs_review": true,
+    "retrieved_card_ids": [
+      "C-HOUSING"
+    ],
+    "latency_ms": 0.04,
+    "provider_calls": 1,
+    "actions": [],
+    "selected_card_ids": [
+      "C-HOUSING"
+    ]
+  },
+  {
+    "case": "TRI-15",
+    "mode": "agent",
+    "provider": "MockLLM",
+    "suggestion": {
+      "category": "housing",
+      "priority": "HIGH",
+      "summary": "Господар вимагає прибрати кота до понеділка під загрозою виселення; іншого житла немає."
+    },
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "needs_review": true,
+    "retrieved_card_ids": [
+      "C-HOUSING"
+    ],
+    "latency_ms": 0.05,
+    "provider_calls": 2,
+    "actions": [
+      "lookup_card",
+      "finish"
+    ],
+    "selected_card_ids": [
+      "C-HOUSING"
+    ]
+  }
+]

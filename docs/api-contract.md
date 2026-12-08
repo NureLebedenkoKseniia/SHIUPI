@@ -78,7 +78,10 @@
 ### 2.13 `GET /applications/{id}/history` — R-07
 **200** масив HistoryEvent за зростанням `id`; для щойно створеної заявки — одна подія. **404**.
 
-Маршрут рекомендації R-08 (`POST /applications/{id}/recommendation`) з'явиться лише в ЛР4 (architecture ADR-02).
+### 2.14 `POST /applications/{id}/triage` — R-08 (ЛР4)
+- **Body:** немає. Режим задають змінні оточення `CAT_TRACKER_PROVIDER` (`disabled` типово або `ollama:<модель>`) і `CAT_TRACKER_TRIAGE_MODE` (`basic` / `agent`).
+- **200** — `{"application_id", "suggestion": {"category", "priority", "summary"}, "source": "rule_based|mock|llm", "fallback_used", "error_code": null|"disabled"|"invalid_output"|"timeout"|"unavailable", "needs_review": true, "retrieved_card_ids": [...], "latency_ms"}`. Заявка, коментарі й історія не змінюються.
+- **404** `APPLICATION_NOT_FOUND` — до звернення до провайдера. **422** — нечисловий id.
 
 ## 3. Приклади
 

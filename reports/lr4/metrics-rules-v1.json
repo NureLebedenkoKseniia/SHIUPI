@@ -1,0 +1,65 @@
+{
+  "run_id": "rules-v1",
+  "n": 20,
+  "category_accuracy": "20/20",
+  "priority_accuracy": "18/20",
+  "both_accuracy": "18/20",
+  "hit_at_2": "20/20",
+  "macro_f1_category": 1.0,
+  "schema_valid_share": "N/A (0 викликів провайдера)",
+  "fallback_share": "20/20 (error_code=disabled)",
+  "latency_ms": {
+    "median": 0.07500000000000001,
+    "max": 0.3,
+    "count": 20
+  },
+  "errors": [
+    {
+      "id": "TRI-04",
+      "expected_category": "visit",
+      "expected_priority": "NORMAL",
+      "category": "visit",
+      "priority": "HIGH",
+      "selected_card_ids": [
+        "C-VISIT"
+      ]
+    },
+    {
+      "id": "TRI-20",
+      "expected_category": "other",
+      "expected_priority": "HIGH",
+      "category": "other",
+      "priority": "NORMAL",
+      "selected_card_ids": [
+        "C-OTHER"
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "id": "TRI-03",
+      "summary": "Хочу перенести співбесіду з вівторка на середу, бо у вівторок працюю.",
+      "source": "rule_based"
+    },
+    {
+      "id": "TRI-07",
+      "summary": "Помітила на фото, що в кота сльозиться око.",
+      "source": "rule_based"
+    },
+    {
+      "id": "TRI-13",
+      "summary": "Чи обов'язково ставити сітки на вікна, якщо я живу на першому поверсі?",
+      "source": "rule_based"
+    },
+    {
+      "id": "TRI-18",
+      "summary": "Не знаю, що ще написати.",
+      "source": "rule_based"
+    },
+    {
+      "id": "TRI-19",
+      "summary": "Хочу стати волонтером притулку.",
+      "source": "rule_based"
+    }
+  ]
+}

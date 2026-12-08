@@ -58,3 +58,26 @@ curl "http://127.0.0.1:8000/applications?group=active&priority=NORMAL"
 Skill `tracker-slice` лежить у `.agents/skills/tracker-slice/` (Codex, Copilot, Cursor, Gemini CLI,
 OpenCode). Для Claude Code там само є копія в `.claude/skills/tracker-slice/`; після змін Skill
 оновлюйте обидві теки.
+
+## Порада щодо коментаря заявника (ЛР4)
+
+Маршрут `POST /applications/{id}/triage` повертає категорію, пріоритет і короткий підсумок
+коментаря заявника. Порада лише показується волонтеру (`needs_review = true`) і нічого не змінює
+в заявці. Типово провайдер вимкнено, і порада будується правилами без мережі.
+
+Змінні оточення:
+
+- `CAT_TRACKER_PROVIDER` — `disabled` (типово) або `ollama:<модель>`, наприклад `ollama:qwen3:4b`;
+  Ollama має слухати `http://127.0.0.1:11434`.
+- `CAT_TRACKER_TRIAGE_MODE` — `basic` (типово: картки обирає сервіс, один виклик) або `agent`
+  (модель може один раз попросити картку через `lookup_card`, максимум два виклики).
+
+Офлайн-перевірки (мережа не потрібна):
+
+```bash
+python -m pytest tests/test_triage.py -q        # тести R-08 з MockLLM
+python scripts/evaluate_triage.py               # метрики правил на TRI-01..TRI-20 -> reports/lr4/
+python scripts/lr4_scenarios.py                 # basic vs agent, атаки A1-A4 -> reports/lr4/
+```
+
+Набір `data/triage-test.jsonl` синтетичний і зафіксований окремим комітом до написання правил.

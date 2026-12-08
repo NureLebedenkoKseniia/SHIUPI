@@ -32,3 +32,13 @@
 - Читати: docs/requirements.md §3.1 (переліки), §7 (порядок); docs/api-contract.md §2.5
 - Критерії: US-02 (AC-02-01…AC-02-04)
 - Сценарії: T04, T05
+
+## E. Рекомендація R-08 (ЛР4)
+- Код (app/): triage.py, main.py (лише маршрут /triage)
+- Дані: data/category_cards.json (не змінювати ідентифікатори карток); data/triage-*.jsonl не змінювати
+- Тести (tests/): test_triage.py
+- Читати: docs/requirements.md §8 US-08 (AC-08-01…AC-08-06); docs/api-contract.md §2.14;
+  docs/architecture.md ADR-02
+- Заборони зрізу: провайдер не читає файлів і не змінює заявку; еталонні мітки не передаються
+  класифікатору; не додавати повторних запитів для виправлення JSON
+- Сценарії: T17, T18

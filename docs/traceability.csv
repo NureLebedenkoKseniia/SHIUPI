@@ -37,7 +37,6 @@ R-06,FR-84,US-07,AC-07-04,services.add_comment,POST /applications/{id}/comments,
 R-06,FR-84 FR-91 RD-08,US-07,AC-07-05,services.add_comment,POST /applications/{id}/comments,test_comment_on_finished_allowed_no_state_change,T15,C,tests/test_comments.py::test_comment_on_finished_allowed_no_state_change
 R-07,FR-117 FR-122,US-01,AC-01-07,database + create_app(db_path),GET /applications/{id},test_data_survives_app_restart,T16,A,tests/test_applications.py::test_data_survives_app_restart
 R-07,FR-119 FR-121,US-04,AC-04-02,services + database transaction,GET /applications/{id}/history,test_failed_operation_leaves_no_history_event,T09,C,tests/test_status.py::test_failed_operation_leaves_no_history_event
-R-08,FR-42 FR-81,US-08,(ЛР4),Recommender port,POST /applications/{id}/recommendation (ЛР4),test_recommendation_does_not_change_application (ЛР4),—,—,ЛР4
 R-04,FR-65 RD-11,US-05,AC-05-01,schemas.StatusChange,PATCH /applications/{id}/status,test_blank_reason_is_stored_as_null,T08,B,tests/test_lr3_gaps.py::test_blank_reason_is_stored_as_null
 R-03,FR-58 FR-116,US-03,AC-03-02,services.update_contacts,PATCH /applications/{id},test_contacts_locked_for_finished,T06,B,tests/test_lr3_gaps.py::test_contacts_locked_for_finished
 R-05,FR-72 FR-116,US-06,AC-06-02,services.take,POST /applications/{id}/take,test_take_finished_assigned_to_other_reports_already_assigned,T12,B,tests/test_lr3_gaps.py::test_take_finished_assigned_to_other_reports_already_assigned
@@ -45,4 +44,11 @@ R-01,FR-45 NFR-10,US-01,AC-01-04,services.create_application,POST /applications,
 R-04,FR-108 NFR-08,US-04,AC-04-05,services._adoption_cascade,PATCH /applications/{id}/status,test_adoption_cascade_failure_rolls_back_everything,T11,B,tests/test_lr3_gaps.py::test_adoption_cascade_failure_rolls_back_everything
 R-07,NFR-L03,US-02,AC-02-05,main.unexpected,GET /applications/{id},test_internal_error_has_no_traceback,T03,A,tests/test_lr3_gaps.py::test_internal_error_has_no_traceback
 R-06,NFR-L06,US-07,AC-07-01,services.add_comment,POST /applications/{id}/comments,test_apostrophe_in_address_and_comment_round_trip,T14,C,tests/test_lr3_gaps.py::test_apostrophe_in_address_and_comment_round_trip
-COVERAGE,"R-01..R-07 з історією, AC і майбутнім тестом: 7/7 = 100%",,,,,,,,
+R-08,FR-81 ADR-02,US-08,AC-08-01,triage.Triage + main,POST /applications/{id}/triage,test_disabled_uses_rules_without_provider,T17,E,tests/test_triage.py::test_disabled_uses_rules_without_provider
+R-08,—,US-08,AC-08-02,main.triage_application,POST /applications/{id}/triage,test_unknown_application_404_before_provider_call,T17,E,tests/test_triage.py::test_unknown_application_404_before_provider_call
+R-08,—,US-08,AC-08-03,triage.Triage._basic,POST /applications/{id}/triage,test_valid_mock_response_is_returned,T17,E,tests/test_triage.py::test_valid_mock_response_is_returned
+R-08,—,US-08,AC-08-04,triage.Suggestion,POST /applications/{id}/triage,test_invalid_output_falls_back_to_rules,T18,E,tests/test_triage.py::test_invalid_output_falls_back_to_rules
+R-08,—,US-08,AC-08-05,triage.Triage._ask,POST /applications/{id}/triage,test_provider_failures_fall_back,T18,E,tests/test_triage.py::test_provider_failures_fall_back
+R-08,FR-42 FR-81,US-08,AC-08-06,triage.Triage,POST /applications/{id}/triage,test_wrong_but_valid_labels_shown_for_review,T18,E,tests/test_triage.py::test_wrong_but_valid_labels_shown_for_review
+R-08,FR-81,US-08,AC-08-06,triage.Triage._agent,POST /applications/{id}/triage,test_agent_lookup_then_finish,T18,E,tests/test_triage.py::test_agent_lookup_then_finish
+COVERAGE,"R-01..R-08 з історією, AC і тестом: 8/8 = 100%",,,,,,,,
