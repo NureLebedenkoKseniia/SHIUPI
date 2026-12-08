@@ -10,7 +10,13 @@ from fastapi.responses import JSONResponse
 
 from app import services
 from app.database import init_db
-from app.schemas import ApplicationCreate
+from app.schemas import (
+    ApplicationCreate,
+    ContactsPatch,
+    PriorityChange,
+    StatusChange,
+    Take,
+)
 
 DEFAULT_DB = os.environ.get("CAT_TRACKER_DB", "data/app.db")
 
@@ -52,5 +58,25 @@ def create_app(db_path: str = DEFAULT_DB) -> FastAPI:
     @app.get("/applications/{app_id}")
     def get_application(app_id: int) -> dict:
         return services.get_application(db, app_id)
+
+    @app.patch("/applications/{app_id}")
+    def update_contacts(app_id: int, body: ContactsPatch) -> dict:
+        return services.update_contacts(db, app_id, body.changes())
+
+    @app.patch("/applications/{app_id}/status")
+    def change_status(app_id: int, body: StatusChange) -> dict:
+        return services.change_status(db, app_id, body.status, body.actor_id, body.reason)
+
+    @app.post("/applications/{app_id}/take")
+    def take(app_id: int, body: Take) -> dict:
+        return services.take(db, app_id, body.actor_id)
+
+    @app.patch("/applications/{app_id}/priority")
+    def change_priority(app_id: int, body: PriorityChange) -> dict:
+        return services.change_priority(db, app_id, body.priority, body.actor_id)
+
+    @app.get("/applications/{app_id}/history")
+    def history(app_id: int) -> list[dict]:
+        return services.get_history(db, app_id)
 
     return app

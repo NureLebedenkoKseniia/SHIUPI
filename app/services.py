@@ -127,3 +127,153 @@ def create_application(db: str, data: ApplicationCreate) -> dict:
 def get_application(db: str, app_id: int) -> dict:
     with database.reader(db) as conn:
         return to_dict(_load(conn, app_id))
+
+
+# --- Зріз B: зміни й стани ------------------------------------------------------
+
+# Матриця переходів §4.1: дозволені пари (поточний, новий). CANCELLED — лише заявник.
+ALLOWED = {
+    ("SUBMITTED", "INTERVIEW"),
+    ("SUBMITTED", "REJECTED"),
+    ("SUBMITTED", "CANCELLED"),
+    ("INTERVIEW", "APPROVED"),
+    ("INTERVIEW", "REJECTED"),
+    ("INTERVIEW", "CANCELLED"),
+    ("APPROVED", "ADOPTED"),
+    ("APPROVED", "REJECTED"),
+}
+
+
+def _check_actor(row, actor_id: int) -> None:
+    """Контекст V-O (заявка призначена іншому) -> 403 (§4.2)."""
+    assigned = row["assigned_volunteer_id"]
+    if assigned is not None and assigned != actor_id:
+        raise Forbidden("ACTOR_NOT_ALLOWED", "Заявка призначена іншому волонтеру")
+
+
+def update_contacts(db: str, app_id: int, changes: dict) -> dict:
+    with database.transaction(db) as conn:
+        row = _load(conn, app_id)
+        changed = {k: v for k, v in changes.items() if row[k] != v}
+        if not changed:
+            return to_dict(row)
+        if row["status"] not in ("SUBMITTED", "INTERVIEW"):
+            raise Conflict("CONTACTS_LOCKED", "Контакти можна змінювати лише у SUBMITTED/INTERVIEW")
+        if "applicant_email" in changed and _active_email_taken(
+            conn, changed["applicant_email"], exclude_id=app_id
+        ):
+            raise Conflict(
+                "ACTIVE_APPLICATION_EXISTS", "Ця пошта вже використана в іншій активній заявці"
+            )
+        columns = ", ".join(f"{name} = ?" for name in changed)  # імена лише з whitelist схеми
+        conn.execute(
+            f"UPDATE applications SET {columns}, updated_at = ? WHERE id = ?",  # nosec B608
+            (*changed.values(), now(), app_id),
+        )
+        return to_dict(_load(conn, app_id))
+
+
+def change_status(db: str, app_id: int, status: str, actor_id: int | None, reason: str | None):
+    with database.transaction(db) as conn:
+        row = _load(conn, app_id)
+        if status == "CANCELLED":
+            if actor_id is not None:
+                raise Forbidden("ACTOR_NOT_ALLOWED", "Скасувати заявку може лише заявник")
+            source = "APPLICANT"
+        else:
+            _check_actor(row, actor_id)
+            source = "VOLUNTEER"
+        current = row["status"]
+        if current == status:
+            return to_dict(row)
+        if (current, status) not in ALLOWED:
+            raise Conflict("INVALID_TRANSITION", f"Перехід {current} → {status} не дозволено")
+        if status == "ADOPTED" and row["cat_id"] is None:
+            raise Conflict("CAT_REQUIRED", "Для ADOPTED заявка повинна мати кота")
+
+        ts = now()
+        conn.execute(
+            "UPDATE applications SET status = ?, updated_at = ?,"
+            " rejection_reason = CASE WHEN ? = 'REJECTED' THEN ? ELSE rejection_reason END,"
+            " cancellation_reason = CASE WHEN ? = 'CANCELLED' THEN ? ELSE cancellation_reason END"
+            " WHERE id = ?",
+            (status, ts, status, reason, status, reason, app_id),
+        )
+        _history(conn, app_id, "STATUS_CHANGED", source, actor_id, current, status, reason, ts)
+        if status == "ADOPTED":
+            _adoption_cascade(conn, row, ts)
+        return to_dict(_load(conn, app_id))
+
+
+def _adoption_cascade(conn, row, ts: str) -> None:
+    """§4.3: кіт -> UNAVAILABLE, інші активні заявки на нього -> REJECTED (SYSTEM)."""
+    cat = conn.execute("SELECT code FROM cats WHERE id = ?", (row["cat_id"],)).fetchone()
+    conn.execute("UPDATE cats SET availability = 'UNAVAILABLE' WHERE id = ?", (row["cat_id"],))
+    reason = (
+        f"Автоматичне відхилення: кота {cat['code']} прилаштовано за заявкою "
+        f"{app_code(row['id'])}"
+    )
+    others = conn.execute(
+        "SELECT id, status FROM applications WHERE cat_id = ? AND id != ? AND status IN (?, ?, ?)"
+        " ORDER BY id",
+        (row["cat_id"], row["id"], *ACTIVE),
+    ).fetchall()
+    for other in others:
+        conn.execute(
+            "UPDATE applications SET status = 'REJECTED', rejection_reason = ?, updated_at = ?"
+            " WHERE id = ?",
+            (reason, ts, other["id"]),
+        )
+        _history(conn, other["id"], "STATUS_CHANGED", "SYSTEM", None, other["status"],
+                 "REJECTED", reason, ts)
+
+
+def take(db: str, app_id: int, actor_id: int) -> dict:
+    with database.transaction(db) as conn:
+        row = _load(conn, app_id)
+        assigned = row["assigned_volunteer_id"]
+        if assigned == actor_id:
+            return to_dict(row)
+        if assigned is not None:
+            raise Conflict("ALREADY_ASSIGNED", "Заявку вже взяв інший волонтер")
+        if row["status"] in FINISHED:
+            raise Conflict("APPLICATION_FINISHED", "Заявку завершено — операції недоступні")
+        ts = now()
+        cur = conn.execute(
+            "UPDATE applications SET assigned_volunteer_id = ?, updated_at = ?"
+            " WHERE id = ? AND assigned_volunteer_id IS NULL",
+            (actor_id, ts, app_id),
+        )
+        if cur.rowcount != 1:
+            raise Conflict("ALREADY_ASSIGNED", "Заявку вже взяв інший волонтер")
+        _history(conn, app_id, "ASSIGNED", "VOLUNTEER", actor_id, None, str(actor_id), at=ts)
+        return to_dict(_load(conn, app_id))
+
+
+def change_priority(db: str, app_id: int, priority: str, actor_id: int) -> dict:
+    with database.transaction(db) as conn:
+        row = _load(conn, app_id)
+        _check_actor(row, actor_id)
+        if row["priority"] == priority:
+            return to_dict(row)
+        if row["status"] in FINISHED:
+            raise Conflict("APPLICATION_FINISHED", "Заявку завершено — операції недоступні")
+        ts = now()
+        conn.execute(
+            "UPDATE applications SET priority = ?, updated_at = ? WHERE id = ?",
+            (priority, ts, app_id),
+        )
+        _history(conn, app_id, "PRIORITY_CHANGED", "VOLUNTEER", actor_id, row["priority"],
+                 priority, at=ts)
+        return to_dict(_load(conn, app_id))
+
+
+def get_history(db: str, app_id: int) -> list[dict]:
+    with database.reader(db) as conn:
+        _load(conn, app_id)
+        rows = conn.execute(
+            "SELECT id, application_id, event_type, source, old_value, new_value, details,"
+            " created_at FROM application_history WHERE application_id = ? ORDER BY id",
+            (app_id,),
+        )
+        return [dict(r) for r in rows]
