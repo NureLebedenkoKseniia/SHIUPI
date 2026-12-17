@@ -1,6 +1,6 @@
 # ЛР3. Тестування, діагностика та виправлення дефектів: Cat Adoption Tracker
 
-Виконали: Сеніна Є. А., Лебеденко К. А., ПЗПІ-23-9. Хеші: `lab02-implemented` = R0 = b8910aa; T1 = 583db8d; підсумковий тег `lab03-verified`. Середовище — `reports/lr3/environment.txt` (Python 3.13.18, pytest 9.2.0, pytest-cov 7.1.0, ruff 0.17.6, bandit 1.9.4).
+Виконали: Сеніна Є. А., Лебеденко К. А., ПЗПІ-23-9. Хеші: `lab02-implemented` = R0 = b50a06f; T1 = d3f33dd; підсумковий тег `lab03-verified`. Середовище — `reports/lr3/environment.txt` (Python 3.13.18, pytest 9.2.0, pytest-cov 7.1.0, ruff 0.17.6, bandit 1.9.4).
 
 ## Початкові вимірювання і T1
 
