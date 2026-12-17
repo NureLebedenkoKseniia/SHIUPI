@@ -317,7 +317,9 @@ def list_comments(db: str, app_id: int) -> list[dict]:
 
 
 def matches_status(application: dict, value: str | None) -> bool:
-    return value is None or application["status"] == value
+  if value is None:
+    return True
+  return application["status"] == value
 
 
 def matches_priority(application: dict, value: str | None) -> bool:
