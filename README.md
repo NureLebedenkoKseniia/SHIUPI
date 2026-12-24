@@ -5,6 +5,11 @@
 
 Стек: Python 3.12+ (перевірено на 3.13), FastAPI, Pydantic v2, стандартний `sqlite3`, pytest.
 
+## Відеозахист
+
+- ЛР1: https://youtu.be/W1UUia8m2lo
+- ЛР2: https://youtu.be/mVUu1EAx4Sw
+
 ## Встановлення
 
 ```bash
