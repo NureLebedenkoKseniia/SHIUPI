@@ -1,7 +1,7 @@
 # Матриця T0/T1 × M1–M3
 
 R0 = lab02-implemented (b50a06f). T0 = tests/ з lab02-implemented (87 випадків). T1 = tests/ з d3f33dd (95 випадків).
-Мутації від R0: M1 = exp/m1 (1b7026e), M2 = exp/m2 (c17e657), M3 = exp/m3 (aca6ee7). Логи: run-<версія>-<набір>.log.
+Мутації від R0: M1 = exp/m1 (f74086b), M2 = exp/m2 (2231a9a), M3 = exp/m3 (580dd01). Логи: run-<версія>-<набір>.log.
 
 | Версія | T0 | T1 | Доказ |
 |---|---|---|---|
