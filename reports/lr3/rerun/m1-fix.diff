@@ -1,0 +1,12 @@
+diff --git a/app/services.py b/app/services.py
+index e851159..39daa5c 100644
+--- a/app/services.py
++++ b/app/services.py
+@@ -142,7 +142,6 @@ ALLOWED = {
+     ("INTERVIEW", "CANCELLED"),
+     ("APPROVED", "ADOPTED"),
+     ("APPROVED", "REJECTED"),
+-    ("REJECTED", "SUBMITTED"),
+ }
+ 
+ 

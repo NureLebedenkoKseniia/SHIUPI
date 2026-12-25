@@ -1,0 +1,19 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_rejected_cannot_return_to_submitted_409 _________________
+
+client = <starlette.testclient.TestClient object at 0x7f1d6824f4d0>
+make_app = <function make_app.<locals>._make at 0x7f1d6829afc0>
+
+    def test_rejected_cannot_return_to_submitted_409(client, make_app):
+        app = make_app()
+        set_status(client, app["id"], "REJECTED", reason="Не підходить")
+        resp = set_status(client, app["id"], "SUBMITTED")
+>       assert resp.status_code == 409
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_status.py:85: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_status.py::test_rejected_cannot_return_to_submitted_409 - a...
+1 failed in 0.12s

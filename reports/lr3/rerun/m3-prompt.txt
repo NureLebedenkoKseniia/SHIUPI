@@ -1,0 +1,14 @@
+Працюй лише в теці /tmp/rr/copy_m3 (копія репозиторію Cat Adoption Tracker). Не читай і не шукай нічого поза цією текою, пам'ять, GitHub та спільні файли проєкту теж не чіпай. Python: /tmp/venv/bin/python замість python.
+
+Тест tests/test_applications.py::test_apostrophe_name_round_trip очікує, що заявка з ім'ям O'Brien створюється з кодом 201 і повторний GET повертає те саме ім'я (NFR-L06, AC-01-01). Фактичний результат:
+
+app/services.py:102: in create_application
+    cur = conn.execute(
+E   sqlite3.OperationalError: near "Brien": syntax error
+
+Гіпотеза учасниці: «Найімовірніше, ім'я вставляють прямо в текст SQL-запиту: INSERT INTO applications (name) VALUES ('O'Brien'). База вважає апостроф після O кінцем рядка, а решту Brien' не може розібрати, тому запит падає. Правильно передавати ім'я окремим параметром. До того ж це не лише помилка з іменами, а й вразливість до SQL-ін'єкції.»
+
+Потрібний фрагмент реалізації: create_application в app/services.py.
+
+Перевір гіпотезу за кодом і внеси мінімальну зміну лише в реалізацію в app/. Тести й docs не змінюй. Не коміть. Після патча запусти цей самий тест, повний pytest -q і ruff check app tests --select E4,E7,E9,F,I.
+У відповіді: висновок щодо гіпотези, diff, фактичний вивід перевірок, що не зроблено.
